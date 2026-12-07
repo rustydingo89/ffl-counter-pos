@@ -1,0 +1,21 @@
+{
+  "_readme": "Template for a state that runs its own checks for all firearms and has a waiting period. The numbers here are placeholders to show the shape of the file, not any real state's law. NOT legal or compliance advice.",
+  "shop": {"name": "Example Firearms", "city": "Anytown, USA"},
+  "tax": {"components": [{"name": "State", "rate_bp": 725}]},
+  "state_rules": {
+    "state": "YY",
+    "notes": "Placeholder values. Replace with your state's actual rules.",
+    "check_system": {"long_gun": "STATE", "frame_receiver": "STATE", "handgun": "STATE", "nfa": "NFA_FORM4"},
+    "state_check": {
+      "name": "State firearms check",
+      "number_label": "State check transaction #",
+      "require_approval_number": true,
+      "approval_label": "State approval #",
+      "delayed_transfer_allowed": false
+    },
+    "min_age": {"long_gun": 21, "frame_receiver": 21, "handgun": 21, "nfa": 21},
+    "waiting_period_days": {"long_gun": 10, "frame_receiver": 10, "handgun": 10, "nfa": 0},
+    "check_valid_days": 30,
+    "nics_delay_business_days": 3
+  }
+}

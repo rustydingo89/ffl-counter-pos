@@ -1,0 +1,11 @@
+# local data: SQLite DB, PIN file, outbox, logs
+data/
+*.sqlite3
+*.pin
+*.log
+# your real shop settings stay local
+config/shop.json
+__pycache__/
+*.pyc
+uitest/node_modules/
+.DS_Store

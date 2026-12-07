@@ -1,0 +1,14 @@
+{
+  "name": "ffl-counter-pos-uitest",
+  "version": "1.0.0",
+  "description": "Headless browser smoke tests for ffl-counter-pos",
+  "scripts": {
+    "test": "bash ../tools/uitest.sh"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  },
+  "private": true
+}

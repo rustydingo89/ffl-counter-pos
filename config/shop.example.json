@@ -1,0 +1,52 @@
+{
+  "_readme": "Example only. NOT legal or compliance advice. Copy to config/shop.json and check every value against current federal, state and local rules before you sell anything.",
+  "shop": {
+    "name": "Example Firearms",
+    "city": "Anytown, WI",
+    "receipt_footer": "Thank you for shopping with Example Firearms."
+  },
+  "tax": {
+    "label": "WI 5% + county 0.5%",
+    "components": [
+      {"name": "WI state", "rate_bp": 500},
+      {"name": "County", "rate_bp": 50}
+    ]
+  },
+  "state_rules": {
+    "state": "WI",
+    "notes": "Wisconsin example: the state DOJ is the point of contact for handgun checks; long guns, frames and receivers go through FBI NICS. Verify before use.",
+    "check_system": {
+      "long_gun": "NICS",
+      "frame_receiver": "NICS",
+      "handgun": "STATE",
+      "nfa": "NFA_FORM4"
+    },
+    "state_check": {
+      "name": "WI DOJ Handgun Hotline",
+      "number_label": "WI DOJ confirmation #",
+      "require_approval_number": true,
+      "approval_label": "WI DOJ approval #",
+      "delayed_transfer_allowed": false
+    },
+    "min_age": {
+      "long_gun": 18,
+      "frame_receiver": 21,
+      "handgun": 21,
+      "nfa": 21
+    },
+    "waiting_period_days": {
+      "long_gun": 0,
+      "frame_receiver": 0,
+      "handgun": 0,
+      "nfa": 0
+    },
+    "check_valid_days": 30,
+    "nics_delay_business_days": 3
+  },
+  "cards": {
+    "auth_life_days": 30,
+    "auth_safety_days": 1,
+    "auth_warn_days": 7,
+    "auth_critical_days": 2
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_readme": "Template for a state where FBI NICS handles every check and there is no state waiting period. Fill in your own tax and confirm each rule for your state. NOT legal or compliance advice.",
+  "shop": {"name": "Example Firearms", "city": "Anytown, USA"},
+  "tax": {
+    "label": "State 6% + local 1%",
+    "components": [
+      {"name": "State", "rate_bp": 600},
+      {"name": "Local", "rate_bp": 100}
+    ]
+  },
+  "state_rules": {
+    "state": "XX",
+    "notes": "Federal NICS for everything. Replace XX and check your state's rules.",
+    "check_system": {"long_gun": "NICS", "frame_receiver": "NICS", "handgun": "NICS", "nfa": "NFA_FORM4"},
+    "min_age": {"long_gun": 18, "frame_receiver": 21, "handgun": 21, "nfa": 21},
+    "check_valid_days": 30,
+    "nics_delay_business_days": 3
+  }
+}

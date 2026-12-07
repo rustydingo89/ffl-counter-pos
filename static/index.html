@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>{{SHOP_NAME}} · Counter POS</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">{{SHOP_INITIALS}}</span><span class="bname">{{SHOP_NAME}} <small>Counter POS</small></span></div>
+  <nav>
+    <button class="tab active" data-view="register">Register</button>
+    <button class="tab" data-view="held">Held <span id="heldCount" class="pill hidden">0</span></button>
+    <button class="tab" data-view="eod">End of day</button>
+  </nav>
+  <div class="right">
+    <span id="testBadge" class="badge">TEST MODE</span>
+    <label class="switch" title="Dark mode"><input type="checkbox" id="darkToggle"><span>Dark</span></label>
+    <button class="btn ghost" id="lockBtn" title="Lock the register">🔒 Lock</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-register" class="view active">
+    <div class="col left">
+      <form id="searchForm" class="search" autocomplete="off">
+        <input id="q" type="search" inputmode="search" placeholder="Scan UPC or search name, SKU, serial" autofocus>
+        <button class="btn primary" type="submit">Find</button>
+      </form>
+      <div class="chips" id="catChips">
+        <button data-q="" class="chip active">All</button>
+        <button data-cat="long_gun" class="chip">Long guns</button>
+        <button data-cat="handgun" class="chip">Handguns</button>
+        <button data-cat="frame_receiver" class="chip">Frames/receivers</button>
+        <button data-cat="nfa" class="chip">NFA</button>
+        <button data-cat="ammo" class="chip">Ammo</button>
+        <button data-cat="accessory" class="chip">Accessories</button>
+        <button data-cat="service" class="chip">Services</button>
+      </div>
+      <div id="results" class="results"></div>
+    </div>
+    <div class="col cart">
+      <div class="cart-head">
+        <div><b id="saleNo">New sale</b> <span id="saleStatus" class="status"></span></div>
+        <button class="btn ghost" id="newSaleBtn">New sale</button>
+      </div>
+      <div id="gateBanner" class="gate-banner hidden"></div>
+      <ul id="lines" class="lines"></ul>
+      <div class="totals">
+        <div><span>Subtotal</span><span id="tSub">$0.00</span></div>
+        <div id="rowDisc" class="hidden"><span>Discounts</span><span id="tDisc">$0.00</span></div>
+        <div><span id="taxLabel">Tax</span><span id="tTax">$0.00</span></div>
+        <div class="grand"><span>Total</span><span id="tTotal">$0.00</span></div>
+        <div id="rowPaid" class="hidden"><span>Paid</span><span id="tPaid">$0.00</span></div>
+        <div id="rowDue" class="due hidden"><span>Due</span><span id="tDue">$0.00</span></div>
+      </div>
+      <ul id="tenderList" class="tenderlist"></ul>
+      <div class="actions">
+        <button class="btn" id="cartDiscBtn">Discount</button>
+        <button class="btn" id="voidBtn">Void</button>
+        <button class="btn" id="cashBtn">Cash</button>
+        <button class="btn" id="cardBtn">Card</button>
+        <button class="btn primary wide" id="completeBtn">Complete sale</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-held" class="view">
+    <div id="authPanel"></div>
+    <h2>Held firearm sales</h2>
+    <p class="muted">Paid sales waiting on the 4473 / background check. Cards on these sales are <b>authorized only</b> and get charged when the gun releases. Tap one to open it.</p>
+    <div id="heldList"></div>
+  </section>
+
+  <section id="view-eod" class="view">
+    <div class="eod-head">
+      <h2>End of day <span id="eodDate"></span></h2>
+      <div class="eod-controls">
+        <label>Opening float $<input id="eodFloat" type="number" step="0.01" min="0" value="0" inputmode="decimal"></label>
+        <label>Counted cash $<input id="eodCounted" type="number" step="0.01" min="0" inputmode="decimal"></label>
+        <button class="btn" id="eodRefresh">Refresh</button>
+        <button class="btn primary" id="eodClose">Close day (Z)</button>
+      </div>
+    </div>
+    <div id="eodBody"></div>
+  </section>
+</main>
+<footer class="foot disclaimer">{{DISCLAIMER}} TEST cards only.</footer>
+
+<div id="login" class="modal hidden" role="dialog" aria-modal="true" style="z-index:30;background:var(--bg)">
+  <div class="sheet" style="width:min(380px,100%);text-align:center">
+    <div class="logo" style="display:inline-block;margin:6px 0 10px">{{SHOP_INITIALS}}</div>
+    <div style="font-weight:700;font-size:20px">{{SHOP_NAME}}</div>
+    <div class="muted" id="loginSub">Enter owner PIN</div>
+    <input id="pinDots" readonly value="" style="text-align:center;font-size:28px;letter-spacing:8px;margin:14px 0;width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text)">
+    <div class="keypad" id="pinPad" style="grid-template-columns:repeat(3,1fr)">
+      <button class="btn" data-k="1">1</button><button class="btn" data-k="2">2</button><button class="btn" data-k="3">3</button>
+      <button class="btn" data-k="4">4</button><button class="btn" data-k="5">5</button><button class="btn" data-k="6">6</button>
+      <button class="btn" data-k="7">7</button><button class="btn" data-k="8">8</button><button class="btn" data-k="9">9</button>
+      <button class="btn" data-k="C">Clear</button><button class="btn" data-k="0">0</button><button class="btn" data-k="⌫">⌫</button>
+    </div>
+    <button class="btn primary" id="pinGo" style="width:100%">Unlock</button>
+    <div id="loginErr" class="muted" style="color:var(--bad);min-height:22px;margin-top:8px"></div>
+    <p class="disclaimer">{{DISCLAIMER}}</p>
+  </div>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head"><b id="modalTitle"></b><button class="btn ghost" id="modalClose" aria-label="Close">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
