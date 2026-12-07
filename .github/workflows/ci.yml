@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Python ${{ matrix.python }}
+    # ubuntu-latest is 26.04, which does not provide Python 3.9 builds.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.10', '3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit, API, auth and config tests (stdlib only)
+        run: ./run.sh test
+      - name: Every shipped config example validates
+        run: |
+          for f in config/shop.example.json config/examples/*.json; do
+            POS_CONFIG="$f" ./run.sh check-config
+          done
+      - name: Server refuses live card mode
+        run: |
+          if POS_CARD_MODE=live timeout 5 python -m counter_pos.server; then exit 1; else echo "refused as expected"; fi
+
+  browser:
+    name: Browser smoke (headless Chrome, iPad size)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: uitest/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: uitest
+      - name: Run UI tests
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          SHOTS: ${{ runner.temp }}/shots/
+        run: ./run.sh uitest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-screenshots
+          path: ${{ runner.temp }}/shots/
+          if-no-files-found: ignore
